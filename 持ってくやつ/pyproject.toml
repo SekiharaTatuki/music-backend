@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-music-media-backend"
+version = "0.1.0"
+description = "URL media analysis and audio conversion backend"
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2.9,<3",
+  "uvicorn[standard]>=0.30,<1",
+  # The SSRF-safe transport adapter is verified against this yt-dlp API line.
+  "yt-dlp>=2025.10.14,<2026",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27,<1",
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+]
+
+[tool.setuptools.packages.find]
+include = ["media_backend*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
